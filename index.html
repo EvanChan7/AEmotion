@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#08090b" />
+<title>市场强弱雷达</title>
+<style>
+:root{color-scheme:dark;--bg:#08090b;--panel:#121418;--panel2:#181b20;--line:#252a31;--text:#f4f6f8;--muted:#929aa5;--green:#31c48d;--red:#f16b70;--amber:#f2b85b;--blue:#77a9ff;--radius:20px;--pad:16px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}button,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:10px}.mark{width:34px;height:34px;border-radius:12px;background:#e9edf2;color:#08090b;display:grid;place-items:center;font-weight:900;font-size:16px}.brand-title{font-weight:750;font-size:17px;letter-spacing:-.04em}.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}.top-right{display:flex;align-items:center;gap:8px}.clock{font-size:12px;color:var(--muted);text-align:right;min-width:86px}.pill{border:1px solid var(--line);border-radius:999px;background:#15181d;color:#d9dde3;padding:9px 13px;font-size:12px}.pill.primary{background:#e9edf2;color:#0a0b0d;border-color:#e9edf2;font-weight:700}.pill:disabled{opacity:.45;cursor:default}.statusline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.statusdot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px #f2b85b18}.statusdot.live{background:var(--green);box-shadow:0 0 0 4px #31c48d1b}.statusdot.bad{background:var(--red);box-shadow:0 0 0 4px #f16b701b}.subtle{color:var(--muted);font-size:11px}.stagechip{border-radius:999px;padding:5px 9px;background:#1c2026;color:#d7dce3;font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:12px}.panel{background:var(--panel);border-radius:var(--radius);padding:var(--pad);min-width:0}.hero{min-height:252px;position:relative;overflow:hidden;background:linear-gradient(135deg,#181c22 0%,#111318 66%);}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-105px;top:-150px;background:#ffffff05;pointer-events:none}.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.06em}.confidence{font-size:11px;color:var(--muted);padding:5px 8px;border-radius:999px;background:#ffffff08}.hero-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}.score-wrap{display:flex;align-items:flex-end;gap:12px}.score{font-size:76px;line-height:.88;font-weight:760;letter-spacing:-.08em}.score small{font-size:17px;color:var(--muted);letter-spacing:0;margin-left:5px}.judgement{padding-bottom:6px}.judgement strong{display:block;font-size:22px;letter-spacing:-.04em}.judgement span{font-size:12px;color:var(--muted);display:block;margin-top:6px;max-width:220px;line-height:1.55}.gauge{width:98px;height:98px;flex:0 0 98px;position:relative}.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}.gauge circle{fill:none;stroke-width:9}.gauge .track{stroke:#30353d}.gauge .value{stroke:var(--amber);stroke-linecap:round;stroke-dasharray:251.2;stroke-dashoffset:251.2;transition:stroke-dashoffset .5s ease,stroke .3s}.hero-foot{display:flex;justify-content:space-between;gap:8px;margin-top:22px;padding-top:13px;border-top:1px solid #ffffff12;color:var(--muted);font-size:11px}.hero-foot b{color:#dce1e8;font-weight:650}.hero-desc{font-size:12px;line-height:1.65;color:#c6ccd4;margin-top:15px;max-width:720px}.right-stack{display:grid;gap:12px;grid-template-rows:1fr 1fr}.mini-panel-title{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.phase-list{display:grid;gap:12px}.phase{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:9px}.phase-time{font-size:12px;color:#e5e8ec;font-weight:700}.phase-desc{font-size:12px;color:var(--muted)}.phase-state{font-size:10px;color:var(--muted);padding:4px 7px;background:#ffffff08;border-radius:999px}.phase.active .phase-time,.phase.done .phase-time{color:var(--green)}.phase.active .phase-state{color:var(--green);background:#31c48d18}.phase.done .phase-state{color:#a9b4c3}.phase-line{height:1px;background:var(--line);margin-left:53px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.metric-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.metric-title{font-size:13px;font-weight:700}.metric-note{font-size:10px;color:var(--muted)}.bigpair{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.big-num{font-size:30px;line-height:1;font-weight:730;letter-spacing:-.06em}.big-num.pos{color:var(--green)}.big-num.neg{color:var(--red)}.big-caption{font-size:11px;color:var(--muted);margin-top:7px}.bar{height:9px;background:#292e35;border-radius:99px;overflow:hidden;display:flex;margin-top:15px;gap:2px}.bar .up{background:var(--green);width:0}.bar .down{background:var(--red);flex:1}.bar .flat{background:#777f89;width:0}.split-labels{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:10px;color:var(--muted)}.metric-foot{margin-top:13px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.metric-foot b{color:#e7ebef}.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{padding:10px;border-radius:14px;background:var(--panel2);min-width:0}.stat span{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.stat strong{display:block;font-size:19px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat em{display:block;font-size:10px;color:var(--muted);font-style:normal;margin-top:4px}.indices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.index{background:var(--panel2);border-radius:14px;padding:11px 10px;min-width:0}.index-name{font-size:10px;color:var(--muted);white-space:nowrap}.index-price{font-size:16px;font-weight:700;margin-top:8px;letter-spacing:-.03em}.index-pct{font-size:11px;margin-top:5px}.uptext{color:var(--green)}.downtext{color:var(--red)}.neutral{color:var(--muted)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.chartbox{height:112px;margin-top:10px}.chartbox svg{width:100%;height:100%;overflow:visible}.chart-grid{stroke:#30353b;stroke-width:1;stroke-dasharray:3 5}.chart-line{fill:none;stroke:#9dbbff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:#9dbbff;opacity:.08}.empty-chart{height:100%;display:grid;place-items:center;color:#66707d;font-size:11px}.alert{padding:12px 13px;border-radius:15px;background:#201b13;color:#e8c58b;font-size:11px;line-height:1.65;margin-top:12px}.alert.danger{background:#211518;color:#ef9aa0}.alert.good{background:#14201b;color:#9be0bf}.source-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}.source-row:last-child{border:0;padding-bottom:0}.source-name{color:#e4e8ed}.source-state{color:var(--muted);text-align:right}.toolrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.toolrow .left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.select{background:#171b21;color:#e4e9ee;border:1px solid var(--line);border-radius:999px;padding:8px 11px;font-size:11px;outline:none}.details{margin-top:12px}.details summary{cursor:pointer;color:#cbd2db;font-size:12px;list-style:none;display:flex;align-items:center;justify-content:space-between}.details summary::-webkit-details-marker{display:none}.details-body{margin-top:14px;color:var(--muted);font-size:11px;line-height:1.8}.details-body b{color:#e8edf2}.footnote{margin:16px 2px 0;color:#6f7782;font-size:10px;line-height:1.7}.hidden{display:none!important}.warn-inline{color:var(--amber)}
+@media(max-width:760px){.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding-left:10px;padding-right:10px}.layout{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}.hero{min-height:236px}.score{font-size:68px}.gauge{width:82px;height:82px;flex-basis:82px}.grid2,.two-col{grid-template-columns:1fr}.indices{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px;border-radius:18px}.top{margin-bottom:12px}.clock{min-width:70px}.top-right{gap:5px}.pill{padding:8px 10px}.hero-main{margin-top:24px}.hero-foot{margin-top:19px}}
+@media(max-width:390px){.right-stack{grid-template-columns:1fr}.score{font-size:62px}.judgement strong{font-size:19px}.gauge{width:74px;height:74px;flex-basis:74px}.stat-row{gap:6px}.stat{padding:9px}.stat strong{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="mark">M</div><div><div class="brand-title">市场强弱雷达</div><div class="brand-sub">集合竞价预判 · 开盘10分钟校正</div></div></div>
+    <div class="top-right"><div class="clock"><div id="chinaTime">--:--:--</div><div id="chinaDate">中国标准时间</div></div><button class="pill primary" id="refreshBtn">立即刷新</button></div>
+  </header>
+  <div class="statusline"><span class="statusdot" id="statusDot"></span><span class="stagechip" id="stageChip">等待数据</span><span class="subtle" id="updateText">尚未获取行情</span><span class="subtle" id="coverageText"></span></div>
+
+  <section class="layout">
+    <div class="panel hero">
+      <div class="hero-top"><span class="eyebrow">MARKET STRENGTH SCORE / 0—100</span><span class="confidence" id="confidence">等待全市场数据</span></div>
+      <div class="hero-main">
+        <div class="score-wrap"><div class="score" id="scoreValue">--<small>/100</small></div><div class="judgement"><strong id="scoreLabel">等待行情</strong><span id="scoreSub">数据就绪后，根据市场广度与资金参与情况计算。</span></div></div>
+        <div class="gauge"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"></circle><circle class="value" id="gaugeValue" cx="50" cy="50" r="40"></circle></svg></div>
+      </div>
+      <div class="hero-desc" id="heroDesc">工具将在 9:15—9:25 读取集合竞价预期；9:30—9:40 使用真实成交数据验证竞价判断。当前尚无经过校验的全市场行情。</div>
+      <div class="hero-foot"><span>当前阶段 <b id="phaseText">--</b></span><span>判断基准 <b id="basisText">全市场广度</b></span><span>模型 <b>初版规则模型</b></span></div>
+    </div>
+    <div class="right-stack">
+      <div class="panel">
+        <div class="mini-panel-title"><span>今日判断流程</span><span id="processTag">实时</span></div>
+        <div class="phase-list">
+          <div class="phase" id="phase915"><span class="phase-time">09:15</span><span class="phase-desc">竞价预期开始观察</span><span class="phase-state">待开始</span></div>
+          <div class="phase" id="phase920"><span class="phase-time">09:20</span><span class="phase-desc">不可撤单阶段确认</span><span class="phase-state">待开始</span></div>
+          <div class="phase" id="phase925"><span class="phase-time">09:25</span><span class="phase-desc">锁定开盘竞价结果</span><span class="phase-state">待开始</span></div>
+          <div class="phase" id="phase930"><span class="phase-time">09:30</span><span class="phase-desc">真实成交开始验证</span><span class="phase-state">待开始</span></div>
+          <div class="phase" id="phase940"><span class="phase-time">09:40</span><span class="phase-desc">完成10分钟快速校正</span><span class="phase-state">待开始</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mini-panel-title"><span>数据源状态</span><span id="sourceBadge">待连接</span></div>
+        <div class="source-row"><span class="source-name">东方财富 · 全市场A股</span><span class="source-state" id="emState">尚未连接</span></div>
+        <div class="source-row"><span class="source-name">东方财富 · 核心指数</span><span class="source-state" id="indexState">尚未连接</span></div>
+        <div class="source-row"><span class="source-name">数据完整性</span><span class="source-state" id="integrityState">待检查</span></div>
+        <div class="source-row"><span class="source-name">自动刷新</span><span class="source-state" id="autoState">开启</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="metric-head"><span class="metric-title">市场涨跌广度</span><span class="metric-note" id="breadthNote">全市场统计</span></div>
+      <div class="bigpair"><div><div class="big-num pos" id="advCount">--</div><div class="big-caption">上涨家数</div></div><div style="text-align:right"><div class="big-num neg" id="decCount">--</div><div class="big-caption">下跌家数</div></div></div>
+      <div class="bar"><span class="up" id="upBar"></span><span class="flat" id="flatBar"></span><span class="down" id="downBar"></span></div>
+      <div class="split-labels"><span id="upPct">上涨 --</span><span id="flatPct">平盘 --</span><span id="downPct">下跌 --</span></div>
+      <div class="metric-foot"><span>涨跌比 <b id="adRatio">--</b></span><span>中位涨幅 <b id="medianPct">--</b></span><span>样本 <b id="sampleCount">--</b></span></div>
+    </div>
+    <div class="panel">
+      <div class="metric-head"><span class="metric-title">竞价 / 盘中成交参与</span><span class="metric-note" id="amountLabel">累计成交额</span></div>
+      <div class="stat-row">
+        <div class="stat"><span>全市场成交额</span><strong id="totalAmount">--</strong><em id="amountHint">等待有效数据</em></div>
+        <div class="stat"><span>上涨股成交额占比</span><strong id="upAmountShare">--</strong><em>按个股成交额汇总</em></div>
+        <div class="stat"><span>阿姆氏指标 TRIN</span><strong id="trin">--</strong><em id="trinHint">成交量强弱比</em></div>
+        <div class="stat"><span>强势股 / 弱势股</span><strong id="strongWeak">--</strong><em>涨幅≥1% / 跌幅≤-1%</em></div>
+      </div>
+      <div class="metric-foot"><span>涨幅≥2% <b id="up2">--</b></span><span>跌幅≤-2% <b id="down2">--</b></span><span>主力净流入 <b id="mainFlow">--</b></span><span>涨停 / 跌停 <b id="limitCounts">-- / --</b></span></div>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="panel">
+      <div class="metric-head"><span class="metric-title">核心指数状态</span><span class="metric-note">现价 · 涨跌幅 · 相对开盘</span></div>
+      <div class="indices" id="indices">
+        <div class="index"><div class="index-name">上证指数</div><div class="index-price">--</div><div class="index-pct neutral">等待数据</div></div>
+        <div class="index"><div class="index-name">深证成指</div><div class="index-price">--</div><div class="index-pct neutral">等待数据</div></div>
+        <div class="index"><div class="index-name">创业板指</div><div class="index-price">--</div><div class="index-pct neutral">等待数据</div></div>
+        <div class="index"><div class="index-name">科创50</div><div class="index-price">--</div><div class="index-pct neutral">等待数据</div></div>
+      </div>
+      <div class="metric-foot"><span>高于开盘价指数 <b id="indexAboveOpen">--</b></span><span>指数方向 <b id="indexDirection">--</b></span></div>
+    </div>
+    <div class="panel">
+      <div class="metric-head"><span class="metric-title">开盘10分钟验证</span><span class="metric-note">竞价预期 vs 真实市场</span></div>
+      <div class="stat-row">
+        <div class="stat"><span>竞价初判</span><strong id="auctionScore">--</strong><em id="auctionTime">尚未锁定</em></div>
+        <div class="stat"><span>实时校正</span><strong id="liveScore">--</strong><em id="liveScoreHint">开盘后计算</em></div>
+        <div class="stat"><span>判断变化</span><strong id="scoreDelta">--</strong><em id="deltaHint">等待竞价基准</em></div>
+      </div>
+      <div class="chartbox" id="chartBox"><div class="empty-chart">获取连续快照后生成强弱变化曲线</div></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="metric-head"><span class="metric-title">市场结构诊断</span><span class="metric-note">自动解释，不替代交易决策</span></div>
+      <div id="diagnosis" style="font-size:12px;line-height:1.85;color:#cbd2db">等待行情数据。系统会检查市场广度、成交额分布、指数与个股相对开盘表现是否相互验证。</div>
+      <div class="alert" id="riskNote">注意：竞价虚拟匹配价、匹配量不是最终真实成交。9:15—9:20阶段允许撤单，工具会降低该阶段判断置信度。</div>
+    </div>
+    <div class="panel">
+      <div class="metric-head"><span class="metric-title">刷新与记录</span><span class="metric-note">仅在当前页面运行</span></div>
+      <div class="toolrow"><div class="left"><select class="select" id="refreshRate"><option value="5">5秒刷新</option><option value="8" selected>8秒刷新</option><option value="15">15秒刷新</option><option value="30">30秒刷新</option></select><button class="pill" id="autoToggle">暂停自动刷新</button></div><button class="pill" id="exportBtn">导出快照 CSV</button></div>
+      <div class="metric-foot" style="margin-top:14px"><span>当前股票池 <b>沪深A股</b></span><span>排除 <b>北交所 / ST / 退市</b></span></div>
+      <div class="alert" id="scopeNote">全市场统计口径：沪市主板、科创板、深市主板、创业板；默认剔除 ST、*ST、退市类证券。停牌及无有效报价股票不进入涨跌分母。</div>
+    </div>
+  </section>
+
+  <section class="panel details">
+    <details>
+      <summary><span>评分模型与数据口径</span><span>展开 +</span></summary>
+      <div class="details-body">
+        <b>竞价阶段（9:15—9:25）</b><br>市场强弱分数由上涨家数占比（40%）、个股涨跌幅中位数（25%）、上涨股票成交额占比（20%）、强弱股票分布（15%）构成。9:15—9:20标记为低置信度；9:20以后提高置信度；9:25保存最终竞价基准。若竞价金额字段不可用，则自动剔除该项并按剩余权重重新归一化。<br><br>
+        <b>开盘验证（9:30—9:40）</b><br>真实市场评分由上涨家数广度（36%）、涨跌幅中位数（16%）、高于开盘价股票比例（18%）、核心指数相对开盘表现（18%）、上涨股票成交额占比（12%）构成。开盘前10分钟的综合评分 = 实时评分×75% + 竞价最终评分×25%。9:40后以实时评分为主，并保留竞价与10分钟校正结果作为对照。<br><br>
+        <b>重要限制</b><br>这是透明的规则型初版，不是经过历史样本训练或回测验证的预测模型；目前不使用逐笔委托/撤单数据，不把竞价未匹配量当作真实资金流。盘中主力净流入仅在个股 f62 字段覆盖充分时汇总显示，属于东财按成交单分类估算的指标；涨停/跌停取东财涨跌停池，不用涨幅阈值自行猜测。接口返回字段不足、股票覆盖率不足或报价不可用时，停止全市场评分。全市场股票列表以东财公开行情接口实际返回范围为准。交易日历按中国标准时间与工作日粗略识别，法定休市日仍需以真实行情是否更新为准。<br><br>
+        <b>为何不把主力净流入作为竞价核心指标</b><br>开盘前没有完整的当日真实成交，主力净流入不能作为竞价阶段的可靠先行信号。开盘后可以再接入独立资金流数据，但不能用竞价虚拟撮合量替代主力资金流。
+      </div>
+    </details>
+  </section>
+  <div class="footnote">本工具用于市场环境观察。分数是多项行情特征的规则化归一结果，不代表上涨概率、收益预测或买卖指令。数据由东方财富公开行情接口提供；接口可能限流、调整字段或因网络环境不可用。若状态提示数据异常，请以交易所及行情终端为准。</div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const STOCK_FS = 'm:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23';
+  const STOCK_FIELDS = 'f2,f3,f5,f6,f12,f13,f14,f17,f18,f62';
+  const LIMIT_UT = '7eea3edcaed734bea9cbfc24409ed989';
+  const INDEX_SECS = '1.000001,0.399001,0.399006,1.000688';
+  const INDEX_NAMES = {'000001':'上证指数','399001':'深证成指','399006':'创业板指','000688':'科创50'};
+  const INDEX_FIELDS = 'f2,f3,f4,f5,f6,f12,f14,f15,f16,f17,f18';
+  const PUBLIC_UT = 'bd1d9ddb04089700cf9c27f6f7426281';
+  const state = {stocks:[],indices:[],marketSource:'东方财富主站',indexSource:'东方财富',lastUpdate:null,loading:false,auto:true,timer:null,failures:0,auctionFinal:null,openStart:null,tenMinFinal:null,history:[],lastError:'',lastMetrics:null,lastPhase:'',dayKey:'',limitCounts:null,limitUpdatedAt:0};
+  const fmt = (n,d=0) => Number.isFinite(n) ? n.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}) : '--';
+  const signed = (n,d=2) => Number.isFinite(n) ? `${n>0?'+':''}${n.toFixed(d)}%` : '--';
+  const parse = v => { if(v===null || v===undefined || v==='' || v==='-' || v==='--') return NaN; const n=Number(v); return Number.isFinite(n)?n:NaN; };
+  const clamp = (x,a=0,b=100) => Math.max(a,Math.min(b,x));
+  const sum = arr => arr.reduce((a,b)=>a+(Number.isFinite(b)?b:0),0);
+  const median = arr => { if(!arr.length) return NaN; const s=[...arr].sort((a,b)=>a-b),m=Math.floor(s.length/2); return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+  const pctColor = n => !Number.isFinite(n)||Math.abs(n)<0.0001?'neutral':n>0?'uptext':'downtext';
+  const chinaParts = () => {
+    const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const o={}; p.forEach(x=>o[x.type]=x.value); return {...o,hm:`${o.hour}:${o.minute}`,hms:`${o.hour}:${o.minute}:${o.second}`,minute:Number(o.hour)*60+Number(o.minute),weekday:o.weekday};
+  };
+  const phaseFor = t => {
+    const m=t.minute,day=t.weekday!=='Sat'&&t.weekday!=='Sun';
+    if(!day) return {key:'closed',label:'周末 / 非交易日',confidence:'非交易时段'};
+    if(m<555) return {key:'before',label:'等待集合竞价',confidence:'尚未进入竞价'};
+    if(m<560) return {key:'auction1',label:'竞价观察期 · 可撤单',confidence:'低置信度'};
+    if(m<565) return {key:'auction2',label:'竞价确认期 · 不可撤单',confidence:'中等置信度'};
+    if(m<570) return {key:'locked',label:'竞价结果锁定 · 等待开盘',confidence:'竞价已结束'};
+    if(m<580) return {key:'open10',label:'开盘10分钟快速校正',confidence:'实时验证中'};
+    if(m<690) return {key:'intraday',label:'上午盘中跟踪',confidence:'盘中数据'};
+    if(m<780) return {key:'lunch',label:'午间休市',confidence:'午间暂停'};
+    if(m<900) return {key:'intraday',label:'下午盘中跟踪',confidence:'盘中数据'};
+    return {key:'closed',label:'收盘后',confidence:'非实时'};
+  };
+  function jsonp(url, timeout=10000){
+    return new Promise((resolve,reject)=>{
+      const cb='__emcb_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+      const script=document.createElement('script'); let ended=false;
+      const clean=()=>{if(ended)return;ended=true;clearTimeout(timer);delete window[cb];script.remove();};
+      const timer=setTimeout(()=>{clean();reject(new Error('行情接口请求超时'));},timeout);
+      window[cb]=(data)=>{clean();resolve(data);};
+      script.onerror=()=>{clean();reject(new Error('行情接口网络失败或被浏览器拦截'));};
+      const u=new URL(url);u.searchParams.set('cb',cb);u.searchParams.set('_',String(Date.now()));
+      script.src=u.toString();document.head.appendChild(script);
+    });
+  }
+  const rowsOf = value => Array.isArray(value) ? value : (value && typeof value==='object' ? Object.values(value) : []);
+  async function getAllStocks(){
+    const loadFrom=async host=>{
+      const base=`https://${host}/api/qt/clist/get`;
+      const params=new URLSearchParams({pn:'1',pz:'5000',po:'1',np:'1',fltt:'2',invt:'2',fid:'f12',fs:STOCK_FS,fields:STOCK_FIELDS,ut:PUBLIC_UT});
+      const json=await jsonp(`${base}?${params.toString()}`);
+      if(!json || !json.data || !json.data.diff) throw new Error('全市场股票列表返回结构异常');
+      let rows=rowsOf(json.data.diff); const total=parse(json.data.total);
+      if(Number.isFinite(total) && rows.length<total && rows.length>=3500){
+        // 超过单页容量时补第二页；代码升序排序，减少翻页重复。
+        const p2=new URLSearchParams({pn:'2',pz:'5000',po:'1',np:'1',fltt:'2',invt:'2',fid:'f12',fs:STOCK_FS,fields:STOCK_FIELDS,ut:PUBLIC_UT});
+        const j2=await jsonp(`${base}?${p2.toString()}`);
+        if(j2&&j2.data&&j2.data.diff) rows=rows.concat(rowsOf(j2.data.diff));
+      }
+      const seen=new Set();
+      const stocks=rows.filter(x=>{
+        const code=String(x.f12||''); const name=String(x.f14||'');
+        if(!code || seen.has(code)) return false; seen.add(code);
+        if(/ST|退/.test(name)) return false;
+        const pct=parse(x.f3),price=parse(x.f2),prev=parse(x.f18);
+        return Number.isFinite(pct) && (Number.isFinite(price)||Number.isFinite(prev));
+      }).map(x=>({code:String(x.f12),market:String(x.f13),name:String(x.f14||''),price:parse(x.f2),pct:parse(x.f3),volume:parse(x.f5),amount:parse(x.f6),open:parse(x.f17),prev:parse(x.f18),flow:parse(x.f62)}));
+      return {stocks,total:Number.isFinite(total)?total:rows.length,rawCount:rows.length,host};
+    };
+    try{const result=await loadFrom('push2.eastmoney.com');state.marketSource='东方财富主站';return result;}
+    catch(primaryError){const result=await loadFrom('push2delay.eastmoney.com');state.marketSource='东方财富延迟备援';return result;}
+  }
+  async function getTencentIndices(){
+    return new Promise((resolve,reject)=>{
+      const codes=['sh000001','sz399001','sz399006','sh000688'];
+      const script=document.createElement('script');let ended=false;
+      const timer=setTimeout(()=>{if(ended)return;ended=true;script.remove();reject(new Error('腾讯指数备用接口超时'));},8000);
+      script.onload=()=>{
+        if(ended)return;ended=true;clearTimeout(timer);script.remove();
+        const rows=codes.map(code=>{
+          const raw=window['v_'+code];if(typeof raw!=='string')return null;
+          const f=raw.split('~');const price=parse(f[3]),prev=parse(f[4]),open=parse(f[5]);
+          if(!Number.isFinite(price)||!Number.isFinite(prev)||prev<=0)return null;
+          const num=code.slice(2);return {code:num,name:INDEX_NAMES[num]||f[1]||code,price,prev,open,pct:(price/prev-1)*100};
+        }).filter(Boolean);
+        if(!rows.length)reject(new Error('腾讯指数备用接口未返回有效指数'));else resolve(rows);
+      };
+      script.onerror=()=>{if(ended)return;ended=true;clearTimeout(timer);script.remove();reject(new Error('腾讯指数备用接口网络失败'));};
+      script.src='https://qt.gtimg.cn/q='+codes.join(',')+'&_='+Date.now();document.head.appendChild(script);
+    });
+  }
+  async function getIndices(){
+    const url='https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids='+encodeURIComponent(INDEX_SECS)+'&fields='+encodeURIComponent(INDEX_FIELDS)+'&ut='+PUBLIC_UT;
+    try{
+      const j=await jsonp(url,9000);
+      if(!j||!j.data||!j.data.diff) throw new Error('指数行情返回结构异常');
+      const rows=rowsOf(j.data.diff).map(x=>({code:String(x.f12||''),name:INDEX_NAMES[String(x.f12||'')]||String(x.f14||''),price:parse(x.f2),pct:parse(x.f3),open:parse(x.f17),prev:parse(x.f18)}));
+      if(rows.filter(x=>Number.isFinite(x.price)).length>=2){state.indexSource='东方财富';return rows;}
+      throw new Error('东方财富指数报价不足');
+    }catch(emError){
+      const rows=await getTencentIndices();state.indexSource='腾讯备用';return rows;
+    }
+  }
+  async function getLimitCounts(dateStr){
+    const base='https://push2ex.eastmoney.com/';
+    const common=`?ut=${LIMIT_UT}&dpt=wz.ztzt&Pageindex=0&pagesize=200&sort=fbt%3Aasc&date=${dateStr}`;
+    const [up,down]=await Promise.all([
+      jsonp(base+'getTopicZTPool'+common,8500),
+      jsonp(base+'getTopicDTPool'+common,8500)
+    ]);
+    if(!up||!up.data||!down||!down.data) throw new Error('涨跌停池暂无有效数据');
+    const upCount=parse(up.data.tc),downCount=parse(down.data.tc);
+    return {up:Number.isFinite(upCount)?upCount:(Array.isArray(up.data.pool)?up.data.pool.length:NaN),down:Number.isFinite(downCount)?downCount:(Array.isArray(down.data.pool)?down.data.pool.length:NaN)};
+  }
+  function getStats(stocks){
+    const valid=stocks.filter(s=>Number.isFinite(s.pct));
+    const up=valid.filter(s=>s.pct>0),down=valid.filter(s=>s.pct<0),flat=valid.filter(s=>s.pct===0);
+    const ups=up.map(s=>s.pct),values=valid.map(s=>s.pct);
+    const validAmt=valid.filter(s=>Number.isFinite(s.amount)&&s.amount>0);
+    const upAmt=sum(up.map(s=>s.amount)),downAmt=sum(down.map(s=>s.amount)),totalAmt=upAmt+downAmt+sum(flat.map(s=>s.amount));
+    const volumeRows=valid.filter(s=>Number.isFinite(s.volume));
+    const upVol=sum(up.map(s=>s.volume)),downVol=sum(down.map(s=>s.volume));
+    const trin=(volumeRows.length/Math.max(1,valid.length)>=.7&&down.length>0&&downVol>0&&upVol>0)?(up.length/down.length)/(upVol/downVol):NaN;
+    const flowRows=valid.filter(s=>Number.isFinite(s.flow));const mainFlow=flowRows.length?sum(flowRows.map(s=>s.flow)):NaN;
+    const amtShare=(upAmt+downAmt)>0?upAmt/(upAmt+downAmt):NaN;
+    const aboveOpen=valid.filter(s=>Number.isFinite(s.price)&&Number.isFinite(s.open)&&s.open>0);
+    const above=aboveOpen.filter(s=>s.price>s.open),below=aboveOpen.filter(s=>s.price<s.open),equal=aboveOpen.length-above.length-below.length;
+    const strong=valid.filter(s=>s.pct>=1),weak=valid.filter(s=>s.pct<=-1);
+    const advRatio=valid.length?up.length/valid.length:NaN;
+    const med=median(values);
+    return {count:valid.length,up:up.length,down:down.length,flat:flat.length,advRatio,median:med,
+      totalAmount:validAmt.length?sum(validAmt.map(s=>s.amount)):NaN,upAmount:upAmt,downAmount:downAmt,amountShare:amtShare,amountCoverage:valid.length?validAmt.length/valid.length:0,
+      upVolume:upVol,downVolume:downVol,volumeCoverage:volumeRows.length/Math.max(1,valid.length),trin,mainFlow,flowCoverage:flowRows.length/Math.max(1,valid.length),
+      strong:strong.length,weak:weak.length,up2:valid.filter(s=>s.pct>=2).length,down2:valid.filter(s=>s.pct<=-2).length,
+      aboveOpenCount:above.length,belowOpenCount:below.length,equalOpenCount:equal,aboveOpenRatio:aboveOpen.length?above.length/aboveOpen.length:NaN,openCoverage:aboveOpen.length/Math.max(1,valid.length),medianOpen:median(aboveOpen.filter(s=>s.open>0).map(s=>(s.price/s.open-1)*100)),
+      positivePct:ups.length?median(ups):NaN};
+  }
+  const wavg = parts => {const p=parts.filter(x=>Number.isFinite(x.v)&&x.w>0);const w=sum(p.map(x=>x.w));return w?sum(p.map(x=>x.v*x.w))/w:NaN;};
+  const ratioScore = r => Number.isFinite(r)?clamp(50+(r-.5)*125):NaN;
+  const pctScore = (p,scale=20) => Number.isFinite(p)?clamp(50+p*scale):NaN;
+  function auctionScore(m){
+    const parts=[{v:ratioScore(m.advRatio),w:40},{v:pctScore(m.median,20),w:25},{v:ratioScore(m.amountShare),w:20},{v:clamp(50+((m.strong-m.weak)/Math.max(1,m.count))*250),w:15}];
+    return wavg(parts);
+  }
+  function indexStats(indices){
+    const ready=indices.filter(x=>Number.isFinite(x.price));
+    const relative=ready.filter(x=>Number.isFinite(x.open)&&x.open>0).map(x=>(x.price/x.open-1)*100);
+    const above=relative.filter(x=>x>0).length;
+    return {ready,above,relative,avgOpen:relative.length?sum(relative)/relative.length:NaN,avgPct:ready.length?sum(ready.map(x=>x.pct))/ready.length:NaN};
+  }
+  function liveScore(m,ix){
+    const indexOpen=Number.isFinite(ix.avgOpen)?pctScore(ix.avgOpen,25):NaN;
+    return wavg([
+      {v:ratioScore(m.advRatio),w:36},
+      {v:pctScore(m.median,18),w:16},
+      {v:ratioScore(m.aboveOpenRatio),w:18},
+      {v:indexOpen,w:18},
+      {v:ratioScore(m.amountShare),w:12}
+    ]);
+  }
+  function labelFor(s){if(!Number.isFinite(s))return ['等待数据','neutral'];if(s>=75)return ['强势多头','uptext'];if(s>=60)return ['偏强环境','uptext'];if(s>=45)return ['震荡分化','neutral'];if(s>=30)return ['偏弱环境','downtext'];return ['弱势防守','downtext'];}
+  function assess(score,m,ix,phase){
+    const issues=[];
+    if(m.advRatio<.25)issues.push('上涨家数占比很低，市场下跌广度占主导');
+    else if(m.advRatio<.4)issues.push('上涨家数不足，市场广度偏弱');
+    else if(m.advRatio>.65)issues.push('上涨家数占优，市场广度较好');
+    if(Number.isFinite(m.amountShare)&&m.amountShare<.4)issues.push('上涨股票成交额占比偏低，成交分布不支持普遍做多');
+    if(Number.isFinite(m.trin)&&m.trin<.5&&m.advRatio<.2)issues.push('TRIN低于0.5但上涨家数极少：上涨股平均成交活跃，不代表全市场转强，属于广度与成交集中度背离');
+    else if(Number.isFinite(m.trin)&&m.trin>2)issues.push('TRIN高于2：下跌股票获得的成交量优势明显，卖压需要重点防范');
+    else if(Number.isFinite(m.amountShare)&&m.amountShare>.6)issues.push('上涨股票获得较多成交额，量价广度相对一致');
+    if(Number.isFinite(m.aboveOpenRatio)&&m.aboveOpenRatio<.35)issues.push('多数股票运行在开盘价下方，开盘承接较弱');
+    else if(Number.isFinite(m.aboveOpenRatio)&&m.aboveOpenRatio>.6)issues.push('多数股票站在开盘价上方，开盘后承接较好');
+    if(Number.isFinite(ix.avgOpen)&&ix.avgOpen<-.25)issues.push('核心指数平均运行在开盘价下方');
+    else if(Number.isFinite(ix.avgOpen)&&ix.avgOpen>.25)issues.push('核心指数整体高于开盘价');
+    if(phase.key==='auction1')issues.push('当前仍处于可撤单阶段，竞价预期容易变化');
+    if(!issues.length)issues.push('市场各项信号暂未形成明显一致方向，继续观察指数与市场广度是否共振');
+    return issues.slice(0,4).join('；')+'。';
+  }
+  function updatePhaseUI(p,t){
+    $('stageChip').textContent=p.label;$('phaseText').textContent=p.label;$('confidence').textContent=p.confidence;
+    const steps=[['phase915',555],['phase920',560],['phase925',565],['phase930',570],['phase940',580]];
+    steps.forEach(([id,threshold])=>{const el=$(id);el.classList.remove('active','done');const tag=el.querySelector('.phase-state');if(t.minute>=threshold){el.classList.add('done');tag.textContent='已经过';}else{tag.textContent='待开始';}});
+    let current=-1;if(t.minute>=555&&t.minute<560)current=0;else if(t.minute>=560&&t.minute<565)current=1;else if(t.minute>=565&&t.minute<570)current=2;else if(t.minute>=570&&t.minute<580)current=3;else if(t.minute>=580)current=4;
+    if(current>=0){const el=$(steps[current][0]);el.classList.remove('done');el.classList.add('active');el.querySelector('.phase-state').textContent='当前阶段';}
+  }
+  function setScore(score,phase,m,ix){
+    const [label,color]=labelFor(score);
+    $('scoreValue').innerHTML=Number.isFinite(score)?`${Math.round(score)}<small>/100</small>`:'--<small>/100</small>';
+    $('scoreLabel').textContent=label;$('scoreLabel').className=color;
+    $('scoreSub').textContent=Number.isFinite(score)?(score>=60?'市场做多条件相对占优，但仍需观察指数与广度能否持续。':score<40?'市场承接偏弱，应优先控制交易频率与仓位风险。':'多空信号混合，等待更明确的方向确认。'):'当前数据尚不足以形成可靠判断。';
+    const ring=$('gaugeValue');ring.style.strokeDashoffset=String(251.2*(1-clamp(score||0)/100));ring.style.stroke=score>=60?'var(--green)':score<40?'var(--red)':'var(--amber)';
+    $('heroDesc').textContent=Number.isFinite(score)?assess(score,m,ix,phase):'数据覆盖率或关键字段不足，系统已暂停全市场评分。请检查行情接口状态。';
+    $('basisText').textContent=phase.key==='auction1'||phase.key==='auction2'||phase.key==='locked'?'竞价广度与匹配额':'真实广度与指数承接';
+  }
+  function fmtAmount(n){if(!Number.isFinite(n))return '--';if(n>=1e8)return `${(n/1e8).toFixed(1)}亿`;if(n>=1e4)return `${(n/1e4).toFixed(0)}万`;return `${fmt(n,0)}元`;}
+  function renderIndices(indices){
+    const html=indices.map(i=>{const rel=Number.isFinite(i.price)&&Number.isFinite(i.open)&&i.open>0?(i.price/i.open-1)*100:NaN;return `<div class="index"><div class="index-name">${i.name||'指数'}</div><div class="index-price">${Number.isFinite(i.price)?i.price.toFixed(2):'--'}</div><div class="index-pct ${pctColor(i.pct)}">${signed(i.pct)} · 较开盘 ${signed(rel)}</div></div>`;}).join('');
+    $('indices').innerHTML=html||'<div class="empty-chart">指数数据暂不可用</div>';
+  }
+  function renderStats(m,stocks,phase){
+    const total=m.count||0;const denom=Math.max(1,m.up+m.down+m.flat);
+    $('advCount').textContent=fmt(m.up);$('decCount').textContent=fmt(m.down);$('upPct').textContent=`上涨 ${(m.up/denom*100).toFixed(1)}%`;$('flatPct').textContent=`平盘 ${(m.flat/denom*100).toFixed(1)}%`;$('downPct').textContent=`下跌 ${(m.down/denom*100).toFixed(1)}%`;
+    $('upBar').style.width=(m.up/denom*100)+'%';$('flatBar').style.width=(m.flat/denom*100)+'%';$('downBar').style.width=(m.down/denom*100)+'%';
+    $('adRatio').textContent=m.down?`${(m.up/m.down).toFixed(2)} : 1`:'--';$('medianPct').textContent=signed(m.median);$('sampleCount').textContent=fmt(m.count);
+    $('totalAmount').textContent=fmtAmount(m.totalAmount);$('amountHint').textContent=m.amountCoverage>.75?'接口成交额字段覆盖正常':'成交额字段覆盖有限';$('upAmountShare').textContent=Number.isFinite(m.amountShare)?(m.amountShare*100).toFixed(1)+'%':'--';$('strongWeak').textContent=`${fmt(m.strong)} / ${fmt(m.weak)}`;$('up2').textContent=fmt(m.up2);$('down2').textContent=fmt(m.down2);
+    $('trin').textContent=Number.isFinite(m.trin)?m.trin.toFixed(2):'--';$('trinHint').textContent=Number.isFinite(m.trin)?(m.trin<.5?'上涨成交相对集中':m.trin>2?'下跌成交占优':'成交力量接近平衡'):'成交量字段不足';
+    $('mainFlow').textContent=(phase&&['open10','intraday'].includes(phase.key)&&m.flowCoverage>=.7&&Number.isFinite(m.mainFlow))?`${m.mainFlow>=0?'+':''}${(m.mainFlow/1e8).toFixed(1)}亿`:'--';
+    $('limitCounts').textContent=state.limitCounts?`${fmt(state.limitCounts.up)} / ${fmt(state.limitCounts.down)}`:'-- / --';
+    $('indexAboveOpen').textContent=state.indices.filter(i=>Number.isFinite(i.open)&&i.open>0&&i.price>i.open).length+' / '+state.indices.filter(i=>Number.isFinite(i.open)&&i.open>0).length;
+    const ix=indexStats(state.indices);$('indexDirection').textContent=Number.isFinite(ix.avgOpen)?(ix.avgOpen>0?'高于开盘':'低于开盘'):'--';
+  }
+  function renderValidation(currentLive){
+    $('auctionScore').textContent=state.auctionFinal?Math.round(state.auctionFinal.score)+'/100':'--';$('auctionTime').textContent=state.auctionFinal?'9:25竞价锁定':'尚未锁定';
+    $('liveScore').textContent=Number.isFinite(currentLive)?Math.round(currentLive)+'/100':'--';$('liveScoreHint').textContent=state.tenMinFinal?`9:40校正已记录 ${state.tenMinFinal.time}`:state.openStart?'开盘校正中':'开盘后计算';
+    if(state.auctionFinal&&Number.isFinite(currentLive)){const d=currentLive-state.auctionFinal.score;$('scoreDelta').textContent=(d>0?'+':'')+Math.round(d);$('scoreDelta').className=d>3?'uptext':d< -3?'downtext':'neutral';$('deltaHint').textContent=d>=10?'开盘验证明显转强':d<=-10?'竞价强度明显降温':'竞价判断暂未明显变化';}
+    else {$('scoreDelta').textContent='--';$('deltaHint').textContent='等待竞价基准';}
+  }
+  function drawChart(){
+    const a=state.history.slice(-60);if(a.length<2){$('chartBox').innerHTML='<div class="empty-chart">积累连续有效快照后显示强弱变化曲线</div>';return;}
+    const w=600,h=112,p=8;const xs=a.map((_,i)=>p+i*(w-2*p)/(a.length-1));const ys=a.map(x=>h-p-(clamp(x.score)/100)*(h-2*p));const pts=xs.map((x,i)=>`${x.toFixed(1)},${ys[i].toFixed(1)}`).join(' ');const area=`${p},${h-p} ${pts} ${w-p},${h-p}`;
+    $('chartBox').innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><line class="chart-grid" x1="0" y1="${h*.25}" x2="${w}" y2="${h*.25}"/><line class="chart-grid" x1="0" y1="${h*.5}" x2="${w}" y2="${h*.5}"/><line class="chart-grid" x1="0" y1="${h*.75}" x2="${w}" y2="${h*.75}"/><polygon class="chart-area" points="${area}"/><polyline class="chart-line" points="${pts}"/><text x="0" y="10" fill="#7f8996" font-size="9">100</text><text x="0" y="${h-2}" fill="#7f8996" font-size="9">0</text></svg>`;
+  }
+  function checkIntegrity(stocks,total){
+    const coverage=total?stocks.length/total:0;
+    const validRatio=stocks.length/Math.max(1,total);
+    // Excluding ST/delist codes makes the effective count slightly lower; require a substantial universe, never a top-N sample.
+    return {coverage,ok:stocks.length>=3000 && coverage>=.72,validRatio};
+  }
+  function savePoint(score,m,phase){if(!Number.isFinite(score))return;const now=chinaParts();const point={time:now.hms,score:Math.round(score),up:m.up,down:m.down,median:m.median,amount:m.totalAmount,phase:phase.key};const last=state.history[state.history.length-1];if(last&&last.time===point.time)return;state.history.push(point);if(state.history.length>180)state.history.shift();drawChart();}
+  function updateDiagnosis(m,ix,phase){
+    const nodes=[];
+    if(m.advRatio<.2)nodes.push('市场广度极弱：上涨股票不足两成，不能因个别题材活跃就认定整体转强');
+    else if(m.advRatio<.4)nodes.push('市场广度偏弱：下跌股票仍占多数');
+    else if(m.advRatio>.6)nodes.push('市场广度改善：上涨股票形成多数');
+    if(Number.isFinite(m.amountShare)&&m.amountShare<.4)nodes.push('成交额分布偏空：上涨股票获得的成交额占比不足四成');
+    if(Number.isFinite(m.aboveOpenRatio)&&m.aboveOpenRatio<.4)nodes.push('开盘承接不足：超过六成可比较股票低于开盘价');
+    if(Number.isFinite(ix.avgOpen)&&ix.avgOpen<-.3)nodes.push('指数同步走弱：四个观察指数的平均开盘后表现为负');
+    if(Number.isFinite(ix.avgOpen)&&ix.avgOpen>.3&&m.advRatio<.35)nodes.push('指数与个股广度背离：可能是权重股支撑指数，个股赚钱效应仍弱');
+    if(!nodes.length)nodes.push('暂未发现强烈的广度或指数背离，继续观察成交额分布及高于开盘价股票比例');
+    $('diagnosis').innerHTML=nodes.slice(0,4).map(x=>`<div style="margin:0 0 7px">· ${x}</div>`).join('');
+    if(phase.key==='auction1'){$('riskNote').className='alert';$('riskNote').textContent='9:15—9:20仍可撤单，早段竞价涨幅和匹配量可能明显变化。此时只作预期观察，不应按最终开盘强度处理。';}
+    else if(phase.key==='auction2'||phase.key==='locked'){$('riskNote').className='alert';$('riskNote').textContent='9:20后不可撤单，竞价信号比早段更有参考价值；但9:25虚拟匹配结果仍不等于开盘后持续承接。等待9:30—9:40真实成交验证。';}
+    else if(phase.key==='open10'){$('riskNote').className='alert good';$('riskNote').textContent='正在用真实成交验证竞价预期。若市场广度、个股高于开盘价比例与核心指数同步改善，才算竞价信号得到有效确认。';}
+    else {$('riskNote').className='alert';$('riskNote').textContent='该分数是行情结构评分，不是上涨概率。遇到接口不完整、停牌数量异常或行情延迟时，请降低对评分的信任。';}
+  }
+  async function refresh(){
+    if(state.loading)return;state.loading=true;$('refreshBtn').disabled=true;$('refreshBtn').textContent='刷新中';
+    const t=chinaParts();$('chinaTime').textContent=t.hms;$('chinaDate').textContent=`${t.year}-${t.month}-${t.day} · 中国时间`;
+    const phase=phaseFor(t);updatePhaseUI(phase,t);
+    try{
+      const market=await getAllStocks();
+      const integrity=checkIntegrity(market.stocks,market.total);
+      if(!integrity.ok) throw new Error(`全市场覆盖不足：接口返回 ${market.stocks.length}/${market.total}，拒绝按局部样本评分`);
+      state.stocks=market.stocks;
+      let indexErr='';try{state.indices=await getIndices();$('indexState').textContent=`${state.indexSource} · ${state.indices.length} 组`;}catch(e){indexErr=e.message;$('indexState').textContent='暂不可用';}
+      const m=getStats(state.stocks),ix=indexStats(state.indices);
+      if(['locked','open10','intraday'].includes(phase.key) && (Date.now()-state.limitUpdatedAt>60000)){
+        try{const dateStr=`${t.year}${t.month}${t.day}`;state.limitCounts=await getLimitCounts(dateStr);state.limitUpdatedAt=Date.now();}
+        catch(limitError){state.limitUpdatedAt=Date.now();if(!state.limitCounts) $('limitCounts').textContent='暂不可用';}
+      }
+      // Data validation: when auction/market snapshots contain too few active quotes, show raw coverage but suppress the score.
+      const quoteCoverage=m.count/Math.max(1,market.total);
+      const usable=m.count>=3000 && quoteCoverage>.68;
+      if(!usable) throw new Error('有效涨跌幅数据覆盖不足，暂不评分');
+      let aScore=auctionScore(m),lScore=liveScore(m,ix),score=NaN;
+      const isAuction=['auction1','auction2','locked'].includes(phase.key);
+      if(isAuction){
+        score=aScore;
+        if(phase.key==='locked'&&!state.auctionFinal&&Number.isFinite(aScore))state.auctionFinal={score:aScore,time:t.hms};
+      } else if(['open10','intraday'].includes(phase.key)){
+        if(!state.openStart && phase.key==='open10')state.openStart={time:t.hms,score:lScore};
+        score=Number.isFinite(lScore)?(state.auctionFinal?lScore*.75+state.auctionFinal.score*.25:lScore):NaN;
+        if(phase.key==='intraday'&&!state.tenMinFinal&&state.openStart&&t.minute<=585){state.tenMinFinal={score:score,time:t.hms};}
+      } else score=NaN;
+      if(phase.key==='auction2'||phase.key==='locked') state.lastPhase=phase.key;
+      if(Number.isFinite(score))savePoint(score,m,phase);
+      state.lastMetrics=m;state.lastUpdate=new Date();state.failures=0;state.lastError='';
+      setScore(score,phase,m,ix);renderStats(m,state.stocks,phase);renderIndices(state.indices);renderValidation(lScore);
+      $('statusDot').className='statusdot live';$('updateText').textContent=`更新于 ${t.hms}`;$('coverageText').textContent=`有效 ${fmt(m.count)} 只`;
+      $('emState').textContent=`${state.marketSource} · ${fmt(m.count)}只有效报价`;$('sourceBadge').textContent=state.marketSource==='东方财富主站'?'连接正常':'延迟源降级';$('sourceBadge').className='uptext';$('integrityState').textContent=`完整覆盖 ${(integrity.coverage*100).toFixed(1)}%`;
+      $('breadthNote').textContent=isAuction?'竞价预期分布':'盘中实时分布';$('amountLabel').textContent=isAuction?'竞价匹配额（接口字段）':'盘中累计成交额';
+      $('processTag').textContent=phase.label;
+      $('confidence').textContent=state.marketSource!=='东方财富主站'?'延迟源 · 降级判断':phase.key==='auction1'?'低置信度':phase.key==='auction2'?'中等置信度':phase.key==='open10'?'真实成交验证中':phase.key==='intraday'?'盘中数据':'观察中';
+      updateDiagnosis(m,ix,phase);
+      if(indexErr){$('indexState').textContent='不可用 · 指数分项降权';}
+      $('autoState').textContent=state.auto?'开启':'已暂停';
+    }catch(err){
+      state.failures++;state.lastError=err.message;$('statusDot').className='statusdot bad';$('updateText').textContent='行情获取失败';$('coverageText').textContent='未生成新评分';$('emState').textContent=err.message;$('sourceBadge').textContent='数据异常';if(state.lastUpdate){$('updateText').textContent=`更新失败 · 上次成功 ${state.lastUpdate.toLocaleTimeString('zh-CN',{hour12:false})}`;$('coverageText').textContent='下方旧数据可能已过期';}$('sourceBadge').className='downtext';$('integrityState').textContent='未通过校验';$('confidence').textContent='不可评分';
+      $('heroDesc').textContent=err.message+'。系统不会使用模拟数据，也不会把不完整股票样本当成全市场。';$('scoreLabel').textContent='数据不足';$('scoreValue').innerHTML='--<small>/100</small>';$('gaugeValue').style.strokeDashoffset='251.2';
+    }finally{
+      state.loading=false;$('refreshBtn').disabled=false;$('refreshBtn').textContent='立即刷新';
+      scheduleNext();
+    }
+  }
+  function scheduleNext(){clearTimeout(state.timer);if(!state.auto)return;if(document.hidden){state.timer=setTimeout(scheduleNext,10000);return;}
+    const t=chinaParts(),phase=phaseFor(t);let seconds=Number($('refreshRate').value)||8;
+    if(phase.key==='open10')seconds=Math.min(seconds,5);
+    else if(phase.key==='auction1'||phase.key==='auction2')seconds=Math.max(seconds,8);
+    else if(phase.key==='intraday')seconds=Math.max(seconds,15);
+    else seconds=Math.max(seconds,60);
+    if(state.failures)seconds=Math.min(120,seconds*Math.pow(2,Math.min(3,state.failures)));
+    state.timer=setTimeout(refresh,seconds*1000);
+  }
+  $('refreshBtn').addEventListener('click',()=>{clearTimeout(state.timer);refresh();});
+  $('refreshRate').addEventListener('change',()=>{clearTimeout(state.timer);scheduleNext();});
+  $('autoToggle').addEventListener('click',()=>{state.auto=!state.auto;$('autoToggle').textContent=state.auto?'暂停自动刷新':'开启自动刷新';$('autoState').textContent=state.auto?'开启':'已暂停';if(state.auto){clearTimeout(state.timer);refresh();}else clearTimeout(state.timer);});
+  $('exportBtn').addEventListener('click',()=>{
+    if(!state.history.length){alert('暂无有效快照可导出');return;}
+    const rows=[['中国时间','评分','上涨家数','下跌家数','涨跌幅中位数','成交额(元)','阶段'],...state.history.map(x=>[x.time,x.score,x.up,x.down,x.median,x.amount,x.phase])];
+    const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download=`市场强弱快照_${chinaParts().year}${chinaParts().month}${chinaParts().day}.csv`;a.click();URL.revokeObjectURL(url);
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(state.timer);}else if(state.auto){clearTimeout(state.timer);refresh();}});
+  setInterval(()=>{const t=chinaParts();$('chinaTime').textContent=t.hms;$('chinaDate').textContent=`${t.year}-${t.month}-${t.day} · 中国时间`;updatePhaseUI(phaseFor(t),t);},1000);
+  refresh();
+})();
+</script>
+</body>
+</html>
